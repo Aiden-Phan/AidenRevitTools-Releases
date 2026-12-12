@@ -1,0 +1,36 @@
+# Keeps the README's download badge counting people who downloaded the app: the
+# installer across every release. The update check's
+# version.json and the signature files are left out, since the app fetches them itself.
+name: Download badge
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count downloads and publish the badge data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          total=$(gh api "repos/$REPO/releases" --paginate \
+            --jq '[.[].assets[] | select(.name == "AidenRevitTools_Setup.exe") | .download_count] | add // 0' \
+            | awk '{s += $1} END {print s + 0}')
+          echo "Downloads: $total"
+          mkdir badge && cd badge
+          git init -q -b badges
+          printf '{"schemaVersion":1,"label":"Lượt tải","message":"%s","color":"16a34a"}\n' "$total" > downloads.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.json
+          git commit -q -m "Downloads: $total"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" badges
