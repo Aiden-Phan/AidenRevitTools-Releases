@@ -40,6 +40,8 @@ Sau khi cài, Revit có thêm ba tab ribbon: **Aiden GEN** (công cụ chung, d�
 
 Mỗi loại cấu kiện có một hộp thoại riêng: chọn cấu kiện, nhập đường kính, khoảng cách, lớp bảo vệ, rồi dựng thép 3D. Cấu hình lưu lại được để dùng cho cả dự án.
 
+![Thép cột (Column Rebar)](images/column-rebar.png)
+
 | Nhóm | Lệnh |
 |---|---|
 | **Dầm** | Beam Rebar, Thép Dầm Toàn Tuyến, Thép Dầm Cong 3D, Tối Ưu Nối Dầm 3D |
@@ -48,6 +50,15 @@ Mỗi loại cấu kiện có một hộp thoại riêng: chọn cấu kiện, n
 | **Móng và cầu thang** | Foundation Rebar, Strip Footing, Mũ Cột Sàn Nấm, Stair Rebar, Lanh Tô và Bổ Trụ, Connection Rebar |
 | **Sửa thép** | Extend to Face, Stretch Rebar, Change Host, Transfer Reinforcement, Cắt và Nối Thép, Area/Path → Rebar, Sketch Rebar |
 | **Kiểm tra** | Kiểm Tra As / μ, Kiểm Tra Thép Lòi Bê Tông, Kiểm Toán Cấu Tạo Sàn, Tự Sửa Nút Phân Tích |
+
+<p align="center">
+<img src="images/beam-rebar.png" width="49%" alt="Thép dầm (Beam Rebar)">
+<img src="images/foundation-rebar.png" width="49%" alt="Thép móng (Foundation Rebar)">
+</p>
+
+<p align="center">
+<img src="images/slab-rebar.png" width="70%" alt="Thép sàn (Slab Rebar)">
+</p>
 
 ## Bản vẽ và hồ sơ
 
